@@ -1,6 +1,23 @@
 import json
 import re
 
+VERI: dict = {}
+
+
+def _get_ilanlar(veri: dict | None = None) -> list[dict]:
+  kaynak = veri if veri is not None else VERI
+  return kaynak.get("ilanlar", []) if isinstance(kaynak, dict) else []
+
+
+def _get_rehber(veri: dict | None = None) -> list[dict]:
+  kaynak = veri if veri is not None else VERI
+  return kaynak.get("rehber", []) if isinstance(kaynak, dict) else []
+
+
+def _norm_id(ilan_id: str) -> str:
+  return str(ilan_id).upper().replace(" ", "").strip()
+
+
 def ilan_ara(
     tip: str | None = None,
     il: str | None = None,
@@ -15,21 +32,22 @@ def ilan_ara(
     serbest_metin: str | None = None,
     sirala: str = "fiyat_artan",
     limit: int = 5,
+    veri: dict | None = None,
 ) -> dict:
   try:
-    ilanlar = VERI.get("ilanlar", [])
+    ilanlar = _get_ilanlar(veri)
     filtrelenen = []
 
     temiz_tip = tip.strip().lower() if tip else None
     temiz_il = il.strip().lower() if il else None
-    
+
     if isinstance(ilce, str):
-        temiz_ilce = [ilce.strip().lower()]
+      temiz_ilce = [ilce.strip().lower()] if ilce.strip() else None
     elif isinstance(ilce, list):
-        temiz_ilce = [i.strip().lower() for i in ilce if i]
+      temiz_ilce = [i.strip().lower() for i in ilce if isinstance(i, str) and i.strip()] or None
     else:
-        temiz_ilce = None
-    
+      temiz_ilce = None
+
     temiz_mahalle = mahalle.strip().lower() if mahalle else None
     temiz_oda = oda.strip().lower() if oda else None
     temiz_metin = serbest_metin.strip().lower() if serbest_metin else None
@@ -39,19 +57,17 @@ def ilan_ara(
         continue
       if temiz_il and ilan.get("il", "").lower() != temiz_il:
         continue
-        
       if temiz_ilce:
         ilan_ilce = ilan.get("ilce", "").lower()
         if not any(i in ilan_ilce for i in temiz_ilce):
           continue
-          
       if temiz_mahalle and ilan.get("mahalle", "").lower() != temiz_mahalle:
         continue
       if temiz_oda and ilan.get("oda", "").lower() != temiz_oda:
         continue
-      if min_fiyat and ilan.get("fiyat", 0) < min_fiyat:
+      if min_fiyat is not None and ilan.get("fiyat", 0) < min_fiyat:
         continue
-      if max_fiyat and ilan.get("fiyat", 0) > max_fiyat:
+      if max_fiyat is not None and ilan.get("fiyat", 0) > max_fiyat:
         continue
       if evcil_hayvan is not None and ilan.get("evcil_hayvan") != evcil_hayvan:
         continue
@@ -63,8 +79,13 @@ def ilan_ara(
       ):
         continue
       if temiz_metin:
-        aciklama = ilan.get("aciklama", "").lower()
-        if temiz_metin not in aciklama:
+        aranabilir_metin = " ".join([
+            str(ilan.get("baslik", "")),
+            str(ilan.get("ilce", "")),
+            str(ilan.get("mahalle", "")),
+            str(ilan.get("aciklama", "")),
+        ]).lower()
+        if temiz_metin not in aranabilir_metin:
           continue
 
       filtrelenen.append(ilan)
@@ -94,7 +115,7 @@ def ilan_ara(
             "fiyat": i.get("fiyat"),
             "tip": i.get("tip"),
         }
-        for i in filtrelenen[:limit]
+        for i in filtrelenen[: max(0, limit)]
     ]
 
     return {"sonuc_sayisi": len(filtrelenen), "ilanlar": ozet_ilanlar}
@@ -102,10 +123,10 @@ def ilan_ara(
     return {"hata": f"Arama sırasında hata oluştu: {str(e)}"}
 
 
-def ilan_detay(ilan_id: str) -> dict:
+def ilan_detay(ilan_id: str, veri: dict | None = None) -> dict:
   try:
-    no = str(ilan_id).upper().replace(" ", "")
-    ilanlar = {i["id"]: i for i in VERI.get("ilanlar", [])}
+    no = _norm_id(ilan_id)
+    ilanlar = {_norm_id(i["id"]): i for i in _get_ilanlar(veri) if "id" in i}
     ilan = ilanlar.get(no)
 
     if not ilan:
@@ -116,10 +137,10 @@ def ilan_detay(ilan_id: str) -> dict:
     return {"hata": f"İlan detayları alınamadı: {str(e)}"}
 
 
-def ilan_risk_kontrol(ilan_id: str) -> dict:
+def ilan_risk_kontrol(ilan_id: str, veri: dict | None = None) -> dict:
   try:
-    no = str(ilan_id).upper().replace(" ", "")
-    ilanlar = {i["id"]: i for i in VERI.get("ilanlar", [])}
+    no = _norm_id(ilan_id)
+    ilanlar = {_norm_id(i["id"]): i for i in _get_ilanlar(veri) if "id" in i}
     ilan = ilanlar.get(no)
 
     if not ilan:
@@ -128,11 +149,11 @@ def ilan_risk_kontrol(ilan_id: str) -> dict:
     tetiklenen_kurallar = []
     aciklama = ilan.get("aciklama", "").lower()
 
-    if "kapora" in aciklama or "ön ödeme" in aciklama:
+    if re.search(r"\bkapora\w*|\bön\s*ödeme\w*", aciklama):
       tetiklenen_kurallar.append(
           "Açıklamada kapora veya ön ödeme talebi geçiyor."
       )
-    if "yurt dışındayım" in aciklama or "kargo ile" in aciklama:
+    if re.search(r"\byurt\s*dış\w*|\bkargo\s*ile\b|\buzaktan\b", aciklama):
       tetiklenen_kurallar.append("Şüpheli uzaktan teslim hikayesi tespit edildi.")
 
     ilce = ilan.get("ilce")
@@ -141,13 +162,15 @@ def ilan_risk_kontrol(ilan_id: str) -> dict:
 
     benzer_fiyatlar = [
         i["fiyat"]
-        for i in ilanlar.values()
+        for k, i in ilanlar.items()
         if i.get("ilce") == ilce
         and i.get("tip") == tip
-        and i.get("id") != no
+        and k != no
+        and isinstance(i.get("fiyat"), (int, float))
+        and i.get("fiyat", 0) > 0
     ]
 
-    if benzer_fiyatlar:
+    if len(benzer_fiyatlar) >= 2 and fiyat > 0:
       ortalama_fiyat = sum(benzer_fiyatlar) / len(benzer_fiyatlar)
       if fiyat < (ortalama_fiyat * 0.40):
         tetiklenen_kurallar.append(
@@ -170,10 +193,16 @@ def ilan_risk_kontrol(ilan_id: str) -> dict:
     return {"hata": f"Risk kontrolü yapılamadı: {str(e)}"}
 
 
-def kredi_hesapla(ilan_id: str, kredi_orani: float, vade_ay: int) -> dict:
+def kredi_hesapla(
+    ilan_id: str,
+    kredi_orani: float,
+    vade_ay: int,
+    kredi_payi: float = 0.80,
+    veri: dict | None = None,
+) -> dict:
   try:
-    no = str(ilan_id).upper().replace(" ", "")
-    ilanlar = {i["id"]: i for i in VERI.get("ilanlar", [])}
+    no = _norm_id(ilan_id)
+    ilanlar = {_norm_id(i["id"]): i for i in _get_ilanlar(veri) if "id" in i}
     ilan = ilanlar.get(no)
 
     if not ilan:
@@ -182,6 +211,9 @@ def kredi_hesapla(ilan_id: str, kredi_orani: float, vade_ay: int) -> dict:
     if ilan.get("tip", "").lower() != "satilik":
       return {"hata": "Kredi hesaplaması sadece satılık ilanlar için yapılabilir."}
 
+    if vade_ay <= 0:
+      return {"hata": "Vade süresi 0 aydan büyük olmalıdır."}
+
     AZAMI_VADE = 120
     if vade_ay > AZAMI_VADE:
       return {
@@ -189,8 +221,11 @@ def kredi_hesapla(ilan_id: str, kredi_orani: float, vade_ay: int) -> dict:
           "kural": f"Yasal azami konut kredisi vadesi {AZAMI_VADE} aydır.",
       }
 
+    if kredi_orani < 0:
+      return {"hata": "Kredi oranı negatif olamaz."}
+
     fiyat = ilan.get("fiyat", 0)
-    ana_para = fiyat * 0.80
+    ana_para = fiyat * kredi_payi
 
     r = kredi_orani
     n = vade_ay
@@ -214,10 +249,14 @@ def kredi_hesapla(ilan_id: str, kredi_orani: float, vade_ay: int) -> dict:
     return {"hata": f"Kredi hesaplama hatası: {str(e)}"}
 
 
-def masraf_hesapla(ilan_id: str, kredi_kullanilacak_mi: bool = False) -> dict:
+def masraf_hesapla(
+    ilan_id: str,
+    kredi_kullanilacak_mi: bool = False,
+    veri: dict | None = None,
+) -> dict:
   try:
-    no = str(ilan_id).upper().replace(" ", "")
-    ilanlar = {i["id"]: i for i in VERI.get("ilanlar", [])}
+    no = _norm_id(ilan_id)
+    ilanlar = {_norm_id(i["id"]): i for i in _get_ilanlar(veri) if "id" in i}
     ilan = ilanlar.get(no)
 
     if not ilan:
@@ -225,18 +264,19 @@ def masraf_hesapla(ilan_id: str, kredi_kullanilacak_mi: bool = False) -> dict:
 
     fiyat = ilan.get("fiyat", 0)
     durum = ilan.get("tip", "satilik").lower()
-    ilan_veren = ilan.get("ilan_veren", "").lower()
+    ilan_veren = ilan.get("ilan_veren", "").strip().lower()
+    emlakci_mi = ilan_veren in {"emlakçı", "emlakci", "emlak ofisi", "ofis"}
 
     kalemler = {}
     toplam = 0.0
 
     if durum == "satilik":
-      tapu_harci = fiyat * 0.02
+      tapu_harci = round(fiyat * 0.02, 2)
       kalemler["tapu_harci_alici"] = tapu_harci
       toplam += tapu_harci
 
-      if ilan_veren == "emlakçı":
-        komisyon_kdvli = fiyat * 0.02 * 1.20
+      if emlakci_mi:
+        komisyon_kdvli = round(fiyat * 0.02 * 1.20, 2)
         kalemler["emlak_komisyonu_kdv_dahil"] = komisyon_kdvli
         toplam += komisyon_kdvli
 
@@ -246,22 +286,24 @@ def masraf_hesapla(ilan_id: str, kredi_kullanilacak_mi: bool = False) -> dict:
         toplam += ekspertiz
 
     elif durum == "kiralik":
-      depozito = fiyat * 2
+      depozito = round(fiyat * 2, 2)
       kalemler["depozito_ust_siniri"] = depozito
       toplam += depozito
 
-      if ilan_veren == "emlakçı":
-        ofis_bedeli = fiyat * 1.20
+      if emlakci_mi:
+        ofis_bedeli = round(fiyat * 1.20, 2)
         kalemler["ofis_bedeli_kdv_dahil"] = ofis_bedeli
         toplam += ofis_bedeli
 
-      kalemler["ilk_ay_kira"] = fiyat
-      toplam += fiyat
+      ilk_kira = round(fiyat, 2)
+      kalemler["ilk_ay_kira"] = ilk_kira
+      toplam += ilk_kira
 
       aidat = ilan.get("aidat", 0)
       if aidat:
-        kalemler["ilk_ay_aidat"] = aidat
-        toplam += aidat
+        aidat_tutar = round(aidat, 2)
+        kalemler["ilk_ay_aidat"] = aidat_tutar
+        toplam += aidat_tutar
 
     return {
         "id": no,
@@ -273,35 +315,53 @@ def masraf_hesapla(ilan_id: str, kredi_kullanilacak_mi: bool = False) -> dict:
     return {"hata": f"Masraf hesaplanamadı: {str(e)}"}
 
 
-def rehber_ara(sorgu: str, k: int = 3) -> list[dict]:
+def rehber_ara(sorgu: str, k: int = 3, veri: dict | None = None) -> list[dict]:
   try:
     if not sorgu or not sorgu.strip():
       return [{"hata": "Geçerli bir arama sorgusu girilmedi."}]
 
-    rehber_metinleri = VERI.get("rehber", [])
+    rehber_metinleri = _get_rehber(veri)
     if not rehber_metinleri:
       return [{"hata": "Rehber veritabanı boş veya bulunamadı."}]
 
     sorgu_temiz = sorgu.lower().strip()
-    uwan_sonuclar = []
+    kelimeler = [w for w in re.findall(r"\w+", sorgu_temiz) if len(w) > 1]
+    puanli_sonuclar = []
 
-    for item in rehber_metinleri:
-      icerik = item.get("icerik", "").lower()
-      baslik = item.get("baslik", "").lower()
+    for idx, item in enumerate(rehber_metinleri):
+      icerik = str(item.get("icerik", "")).lower()
+      baslik = str(item.get("baslik", "")).lower()
 
-      if sorgu_temiz in icerik or sorgu_temiz in baslik:
-        uwan_sonuclar.append({
-            "baslik": item.get("baslik"),
-            "icerik": item.get("icerik"),
-            "kaynak": item.get("kaynak", "rehber.md"),
-        })
+      skor = 0
+      if sorgu_temiz in baslik:
+        skor += 10
+      if sorgu_temiz in icerik:
+        skor += 5
 
-    if not uwan_sonuclar:
+      for kelime in kelimeler:
+        if kelime in baslik:
+          skor += 3
+        if kelime in icerik:
+          skor += 1
+
+      if skor > 0:
+        puanli_sonuclar.append((
+            skor,
+            idx,
+            {
+                "baslik": item.get("baslik"),
+                "icerik": item.get("icerik"),
+                "kaynak": item.get("kaynak", "rehber.md"),
+            },
+        ))
+
+    if not puanli_sonuclar:
       return [{
           "bilgi": "Aradığınız kritere uygun rehber kaydı bulunamadı.",
           "sonuc_sayisi": 0,
       }]
 
-    return uwan_sonuclar[:k]
+    puanli_sonuclar.sort(key=lambda x: (-x[0], x[1]))
+    return [sonuc for _, _, sonuc in puanli_sonuclar[: max(0, k)]]
   except Exception as e:
     return [{"hata": f"Rehber araması sırasında hata oluştu: {str(e)}"}]
