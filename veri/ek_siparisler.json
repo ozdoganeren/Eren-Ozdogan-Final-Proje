@@ -1,0 +1,164 @@
+[
+  {
+    "siparis_no": "LK1013",
+    "musteri_id": "M-77",
+    "restoran_id": "R1",
+    "kalemler": [
+      {
+        "urun_id": "R1-2",
+        "adet": 1,
+        "birim_fiyat": 290
+      },
+      {
+        "urun_id": "R1-3",
+        "adet": 2,
+        "birim_fiyat": 35
+      }
+    ],
+    "urun_tutari": 360,
+    "teslimat_ucreti": 25,
+    "toplam": 385,
+    "odeme_yontemi": "kredi_karti",
+    "durum": "Hazırlanıyor",
+    "siparis_saati": "2026-11-16T19:15:00",
+    "tahmini_teslim": "2026-11-16T19:55:00",
+    "teslim_saati": null,
+    "kurye_tahmini_varis": null,
+    "olaganustu_durum_bildirimi": false
+  },
+  {
+    "siparis_no": "LK1014",
+    "musteri_id": "M-77",
+    "restoran_id": "R2",
+    "kalemler": [
+      {
+        "urun_id": "R2-1",
+        "adet": 2,
+        "birim_fiyat": 95
+      },
+      {
+        "urun_id": "R2-4",
+        "adet": 2,
+        "birim_fiyat": 40
+      }
+    ],
+    "urun_tutari": 270,
+    "teslimat_ucreti": 20,
+    "toplam": 290,
+    "odeme_yontemi": "cuzdan",
+    "durum": "Onay bekliyor",
+    "siparis_saati": "2026-11-16T19:20:00",
+    "tahmini_teslim": "2026-11-16T20:05:00",
+    "teslim_saati": null,
+    "kurye_tahmini_varis": null,
+    "olaganustu_durum_bildirimi": false
+  },
+  {
+    "siparis_no": "LK1015",
+    "musteri_id": "M-77",
+    "restoran_id": "R11",
+    "kalemler": [
+      {
+        "urun_id": "R1-1",
+        "adet": 1,
+        "birim_fiyat": 170
+      },
+      {
+        "urun_id": "R1-4",
+        "adet": 1,
+        "birim_fiyat": 450
+      }
+    ],
+    "urun_tutari": 620,
+    "teslimat_ucreti": 0,
+    "toplam": 620,
+    "odeme_yontemi": "kredi_karti",
+    "durum": "Yolda",
+    "siparis_saati": "2026-11-16T18:50:00",
+    "tahmini_teslim": "2026-11-16T19:35:00",
+    "teslim_saati": null,
+    "kurye_tahmini_varis": "2026-11-16T19:40:00",
+    "olaganustu_durum_bildirimi": false
+  },
+  {
+    "siparis_no": "LK1016",
+    "musteri_id": "M-77",
+    "restoran_id": "R22",
+    "kalemler": [
+      {
+        "urun_id": "R2-1",
+        "adet": 3,
+        "birim_fiyat": 95
+      },
+      {
+        "urun_id": "R2-3",
+        "adet": 1,
+        "birim_fiyat": 90
+      }
+    ],
+    "urun_tutari": 375,
+    "teslimat_ucreti": 20,
+    "toplam": 395,
+    "odeme_yontemi": "kredi_karti",
+    "durum": "Teslim edildi",
+    "siparis_saati": "2026-11-16T18:10:00",
+    "tahmini_teslim": "2026-11-16T18:50:00",
+    "teslim_saati": "2026-11-16T18:45:00",
+    "kurye_tahmini_varis": null,
+    "olaganustu_durum_bildirimi": false
+  },
+  {
+    "siparis_no": "LK1017",
+    "musteri_id": "M-77",
+    "restoran_id": "R11",
+    "kalemler": [
+      {
+        "urun_id": "R1-2",
+        "adet": 1,
+        "birim_fiyat": 250
+      },
+      {
+        "urun_id": "R1-3",
+        "adet": 1,
+        "birim_fiyat": 35
+      }
+    ],
+    "urun_tutari": 285,
+    "teslimat_ucreti": 0,
+    "toplam": 285,
+    "odeme_yontemi": "cuzdan",
+    "durum": "Hazırlanıyor",
+    "siparis_saati": "2026-11-16T19:05:00",
+    "tahmini_teslim": "2026-11-16T19:50:00",
+    "teslim_saati": null,
+    "kurye_tahmini_varis": null,
+    "olaganustu_durum_bildirimi": false
+  },
+  {
+    "siparis_no": "LK1018",
+    "musteri_id": "M-77",
+    "restoran_id": "R22",
+    "kalemler": [
+      {
+        "urun_id": "R2-1",
+        "adet": 2,
+        "birim_fiyat": 95
+      },
+      {
+        "urun_id": "R2-2",
+        "adet": 1,
+        "birim_fiyat": 160
+      }
+    ],
+    "urun_tutari": 350,
+    "teslimat_ucreti": 20,
+    "toplam": 370,
+    "odeme_yontemi": "kredi_karti",
+    "durum": "Teslim edildi",
+    "siparis_saati": "2026-11-16T17:30:00",
+    "tahmini_teslim": "2026-11-16T18:10:00",
+    "teslim_saati": "2026-11-16T18:02:00",
+    "kurye_tahmini_varis": null,
+    "olaganustu_durum_bildirimi": false
+  }
+]
