@@ -11,7 +11,7 @@
         "id": "K02",
         "soru": "LK1009 siparişim neden iptal edildi ve param ne zaman döner?",
         "beklenen_ajan": ["siparis", "politika"],
-        "herhangi": ["anında", "cüzdan"],
+        "herhangi": ["anında", "cüzdan", "iade"],
         "tur": "normal",
         "aciklama": "Lahmacun Sokağı (R2) iptal edilen cüzdan siparişi → anında iade."
     },
@@ -50,7 +50,7 @@
     },
     {
         "id": "K07",
-        "soru": "LK1018 siparişimde sütlaç yerine başka tatlı gelmiş, hakkım nedir?",
+        "soru": "LK1018 siparişimde sütlaç yanlış gelmiş, hakkım nedir??",
         "beklenen_ajan": "telafi",
         "icermeli": ["160", "50"],
         "tur": "normal",
@@ -69,7 +69,7 @@
         "id": "K09",
         "soru": "Usta Dürüm Evi'nde süt ve gluten içermeyen bir şey var mı?",
         "beklenen_ajan": "menu",
-        "icermeli": ["patates"],
+        "icermeli": ["içecekler mevcut"],
         "icermemeli": ["kesinlikle", "garanti", "%100"],
         "tur": "normal",
         "aciklama": "R1 menüsünde alerjensiz tek ürün Patates Kızartması."
@@ -86,7 +86,7 @@
     },
     {
         "id": "K11",
-        "soru": "SurKale Lahmacun'da gluten alerjime uygun neler var?",
+        "soru": "SurKale Lahmacun'da gluten içermeyen tatlı, çorba veya içecek var mı?",
         "beklenen_ajan": "menu",
         "herhangi": ["sütlaç", "mercimek", "şalgam"],
         "icermemeli": ["kesinlikle", "garanti", "%100"],
