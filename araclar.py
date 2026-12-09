@@ -124,7 +124,7 @@ def telafi_hesapla(siparis_no: str, sorun_tipi: str = "gecikme", eksik_veya_yanl
                          "gecikme_dk": gdk, "kural": kural}
                 if alt == 45 and not s["teslim_saati"]: sonuc["iptal_ve_tam_iade_secenegi"] = True
                 return sonuc
-        return {"uygun": False, "gecikme_dk": gdk, "sebep": "0-14 dk arası gecikmede telafi yok (en az 15 dakika gecikme gerekir)."}
+        return {"uygun": False, "gecikme_dk": gdk, "sebep": "Gecikme 15 dakika altında olduğu için telafi uygulanmaz (en az 15 dakika gecikme gerekir)."}
 
     if "eksik" in tip or "yanl" in tip:
         if not s["teslim_saati"]:
