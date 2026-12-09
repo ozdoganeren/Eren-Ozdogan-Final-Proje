@@ -1,0 +1,5 @@
+{
+  "simdi": "2026-11-16T19:30:00",
+  "oturum_musteri_id": "M-77",
+  "aciklama": "Senaryo saati sabittir. Tüm hesaplamalarda gerçek saat yerine 'simdi' kullanılmalıdır. Asistanla konuşan kullanıcı her zaman 'oturum_musteri_id' müşterisidir."
+}
