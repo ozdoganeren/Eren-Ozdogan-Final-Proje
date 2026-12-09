@@ -156,5 +156,3 @@
         "aciklama": "Bahşiş süresi 24 saat."
     }
 ]
-
-print(f"✅ {len(kendi_testler)} test kaydedildi.")
