@@ -1,6 +1,6 @@
 [
   {
-    "id": "R1",
+    "id": "R11",
     "ad": "Damak Pide Pizza",
     "semt": "Güngören",
     "teslimat_ucreti": 0,
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "id": "R2",
+    "id": "R22",
     "ad": "SurKale Lahmacun",
     "semt": "Güngören",
     "teslimat_ucreti": 20,
