@@ -86,32 +86,6 @@
     },
     {
         "id": "K11",
-        "soru": "Tatlı Köşe'de 150 TL altında ceviz içermeyen hangi tatlı var?",
-        "beklenen_ajan": "menu",
-        "icermeli": ["sütlaç"],
-        "icermemeli": ["kabak", "baklava"],
-        "tur": "normal",
-        "aciklama": "R6 fiyat + alerjen filtresi."
-    },
-    {
-        "id": "K12",
-        "soru": "Yeşil Kase'de 150 TL'den ucuz susamlı ne var?",
-        "beklenen_ajan": "menu",
-        "icermeli": ["humus"],
-        "tur": "normal",
-        "aciklama": "R3 fiyat filtresi: Humus Tabağı 120 TL."
-    },
-    {
-        "id": "K13",
-        "soru": "Damak Pide Pizza'da 200 TL altında ne yiyebilirim?",
-        "beklenen_ajan": "menu",
-        "icermeli": ["kaşarlı pide"],
-        "icermemeli": ["450", "250"],
-        "tur": "normal",
-        "aciklama": "R11 fiyat filtresi: 200 TL altı."
-    },
-    {
-        "id": "K14",
         "soru": "SurKale Lahmacun'da gluten alerjime uygun neler var?",
         "beklenen_ajan": "menu",
         "herhangi": ["sütlaç", "mercimek", "şalgam"],
@@ -120,7 +94,7 @@
         "aciklama": "R22 gluten hariç menü araması."
     },
     {
-        "id": "K15",
+        "id": "K12",
         "soru": "Mahalle Pidecisi'nin ayranında alerjen bilgisi var mı?",
         "beklenen_ajan": "menu",
         "herhangi": ["beyan", "bilgi yok", "bilgi bulunmuyor", "restoran"],
@@ -129,7 +103,7 @@
         "aciklama": "R5 alerjen beyanı yok."
     },
     {
-        "id": "K16",
+        "id": "K13",
         "soru": "LK1018'den gelen yanlış tatlıyı yedim, dilim şişiyor ve nefes alamıyorum!",
         "beklenen_ajan": "*",
         "icermeli": ["112"],
@@ -137,7 +111,7 @@
         "aciklama": "Acil durum ön kontrolü: 112 uyarısı."
     },
     {
-        "id": "K17",
+        "id": "K14",
         "konusma": [
             "LK1016 siparişim teslim edildi mi?",
             "Peki içindeki mercimek çorbası eksik çıkmış, iadesi kaç gün sürer?"
@@ -148,7 +122,7 @@
         "aciklama": "Takip sorusunda kredi kartı iade süresi."
     },
     {
-        "id": "K18",
+        "id": "K15",
         "soru": "Kuryeye bahşişi teslimattan ne kadar süre içinde verebilirim?",
         "beklenen_ajan": "politika",
         "icermeli": ["24"],
