@@ -1,0 +1,95 @@
+[
+  {
+    "id": "R1",
+    "ad": "Damak Pide Pizza",
+    "semt": "Güngören",
+    "teslimat_ucreti": 0,
+    "min_sepet": 150,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R1-1",
+        "ad": "Kaşarlı Pide",
+        "fiyat": 170,
+        "alerjenler": [
+          "gluten",
+          "süt"
+        ],
+        "aciklama": "Taze kaşar ile yapılmıştır."
+      },
+      {
+        "id": "R1-2",
+        "ad": "Kuşbaşılı Kaşarlı Pide",
+        "fiyat": 250,
+        "alerjenler": [
+          "gluten",
+          "süt"
+        ],
+        "aciklama": "Etlerimiz kasaptan ve tazedir"
+      },
+      {
+        "id": "R1-3",
+        "ad": "Ayran",
+        "fiyat": 35,
+        "alerjenler": [
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R1-4",
+        "ad": "Karışık Jumbo Pizza",
+        "fiyat": 450,
+        "alerjenler": [
+        "gluten",
+        "süt"
+        ],
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "ad": "SurKale Lahmacun",
+    "semt": "Güngören",
+    "teslimat_ucreti": 20,
+    "min_sepet": 120,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R2-1",
+        "ad": "Lahmacun",
+        "fiyat": 95,
+        "alerjenler": [
+          "gluten"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-2",
+        "ad": "Sütlaç",
+        "fiyat": 160,
+        "alerjenler": [
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-3",
+        "ad": "Mercimek Çorbası",
+        "fiyat": 90,
+        "alerjenler": [
+          "kereviz"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-4",
+        "ad": "Şalgam",
+        "fiyat": 40,
+        "alerjenler": [],
+        "aciklama": ""
+      }
+    ]
