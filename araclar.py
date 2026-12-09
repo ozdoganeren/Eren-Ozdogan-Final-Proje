@@ -67,6 +67,7 @@ def siparis_sorgula(siparis_no: str) -> dict:
             "urunler": [f'{k["adet"]}x {URUNLER[k["urun_id"]]["ad"]}' for k in s["kalemler"]],
             "urun_tutari": s["urun_tutari"], "toplam": s["toplam"], "odeme_yontemi": s["odeme_yontemi"],
             "tahmini_teslim": s["tahmini_teslim"], "teslim_saati": s["teslim_saati"],
+            "iade_bilgisi": "Cüzdan ödemesi anında iade edilir." if s["odeme_yontemi"] == "cuzdan" else "Kredi kartı iadesi 3-5 iş günüdür.",
             "kurye_tahmini_varis": s["kurye_tahmini_varis"], "gecikme_dk": _gecikme_dk(s), "not": s.get("not")}
 
 MENU = [{"urun": u["ad"], "restoran": r["ad"], "restoran_id": r["id"], "fiyat": u["fiyat"], "alerjenler": u["alerjenler"],
