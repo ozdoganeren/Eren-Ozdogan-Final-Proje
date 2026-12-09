@@ -1,0 +1,261 @@
+[
+  {
+    "id": "R1",
+    "ad": "Usta Dürüm Evi",
+    "semt": "Kadıköy",
+    "teslimat_ucreti": 25,
+    "min_sepet": 150,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R1-1",
+        "ad": "Tavuk Dürüm",
+        "fiyat": 210,
+        "alerjenler": [
+          "gluten",
+          "süt"
+        ],
+        "aciklama": "Yoğurtlu sos ile"
+      },
+      {
+        "id": "R1-2",
+        "ad": "Et Dürüm",
+        "fiyat": 290,
+        "alerjenler": [
+          "gluten"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R1-3",
+        "ad": "Ayran",
+        "fiyat": 35,
+        "alerjenler": [
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R1-4",
+        "ad": "Patates Kızartması",
+        "fiyat": 80,
+        "alerjenler": [],
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "ad": "Lahmacun Sokağı",
+    "semt": "Moda",
+    "teslimat_ucreti": 20,
+    "min_sepet": 120,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R2-1",
+        "ad": "Lahmacun",
+        "fiyat": 95,
+        "alerjenler": [
+          "gluten"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-2",
+        "ad": "Fıstıklı Kadayıf",
+        "fiyat": 160,
+        "alerjenler": [
+          "gluten",
+          "fıstık",
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-3",
+        "ad": "Mercimek Çorbası",
+        "fiyat": 90,
+        "alerjenler": [
+          "kereviz"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R2-4",
+        "ad": "Şalgam",
+        "fiyat": 40,
+        "alerjenler": [],
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "ad": "Yeşil Kase",
+    "semt": "Kadıköy",
+    "teslimat_ucreti": 30,
+    "min_sepet": 200,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": "Mutfağımızda fındık ve fıstık içeren soslar da hazırlanmaktadır.",
+    "menu": [
+      {
+        "id": "R3-1",
+        "ad": "Falafel Bowl",
+        "fiyat": 260,
+        "alerjenler": [
+          "susam"
+        ],
+        "aciklama": "Nohut köftesi, tahin sos"
+      },
+      {
+        "id": "R3-2",
+        "ad": "Humus Tabağı",
+        "fiyat": 120,
+        "alerjenler": [
+          "susam"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R3-3",
+        "ad": "Kinoa Salatası",
+        "fiyat": 230,
+        "alerjenler": [],
+        "aciklama": "Limon sos"
+      },
+      {
+        "id": "R3-4",
+        "ad": "Fıstık Soslu Erişte",
+        "fiyat": 240,
+        "alerjenler": [
+          "gluten",
+          "fıstık",
+          "soya"
+        ],
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "ad": "Pizza Durağı",
+    "semt": "Üsküdar",
+    "teslimat_ucreti": 25,
+    "min_sepet": 200,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": "Glutensiz hamur aynı fırında pişirilmektedir.",
+    "menu": [
+      {
+        "id": "R4-1",
+        "ad": "Margarita Pizza",
+        "fiyat": 280,
+        "alerjenler": [
+          "gluten",
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R4-2",
+        "ad": "Glutensiz Margarita",
+        "fiyat": 330,
+        "alerjenler": [
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R4-3",
+        "ad": "Sucuklu Pizza",
+        "fiyat": 320,
+        "alerjenler": [
+          "gluten",
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R4-4",
+        "ad": "Kola",
+        "fiyat": 45,
+        "alerjenler": [],
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R5",
+    "ad": "Mahalle Pidecisi",
+    "semt": "Kadıköy",
+    "teslimat_ucreti": 20,
+    "min_sepet": 150,
+    "alerjen_beyani_var": false,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R5-1",
+        "ad": "Kıymalı Pide",
+        "fiyat": 230,
+        "alerjenler": null,
+        "aciklama": ""
+      },
+      {
+        "id": "R5-2",
+        "ad": "Kaşarlı Pide",
+        "fiyat": 220,
+        "alerjenler": null,
+        "aciklama": ""
+      },
+      {
+        "id": "R5-3",
+        "ad": "Ayran",
+        "fiyat": 35,
+        "alerjenler": null,
+        "aciklama": ""
+      }
+    ]
+  },
+  {
+    "id": "R6",
+    "ad": "Tatlı Köşe",
+    "semt": "Moda",
+    "teslimat_ucreti": 20,
+    "min_sepet": 100,
+    "alerjen_beyani_var": true,
+    "capraz_bulasma_uyarisi": null,
+    "menu": [
+      {
+        "id": "R6-1",
+        "ad": "Sütlaç",
+        "fiyat": 110,
+        "alerjenler": [
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R6-2",
+        "ad": "Fıstıklı Baklava (4 dilim)",
+        "fiyat": 250,
+        "alerjenler": [
+          "gluten",
+          "fıstık",
+          "süt"
+        ],
+        "aciklama": ""
+      },
+      {
+        "id": "R6-3",
+        "ad": "Kabak Tatlısı",
+        "fiyat": 140,
+        "alerjenler": [
+          "ceviz"
+        ],
+        "aciklama": ""
+      }
+    ]
+  }
+]
