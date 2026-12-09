@@ -89,9 +89,11 @@ def menu_ara(sorgu: str, restoran: str | None = None, haric_alerjen: list[str] |
         if max_fiyat is not None and m["fiyat"] > max_fiyat: continue
         if haric and (m["alerjenler"] is None or haric & {tr_kucult(a) for a in m["alerjenler"]}): continue
         uyari = m["capraz_bulasma_uyarisi"]
-        sonuc.append({"urun": m["urun"], "restoran": m["restoran"], "fiyat": m["fiyat"],
-                      "alerjenler": m["alerjenler"] if m["alerjenler"] is not None else "beyan yok",
-                      "capraz_bulasma_uyarisi": f"Çapraz bulaşma riski: {uyari}" if uyari else None})
+        sonuc.append({
+            "urun": m["urun"], "restoran": m["restoran"], "fiyat": m["fiyat"],
+            "alerjenler": m["alerjenler"] if m["alerjenler"] is not None else "beyan yok",
+            "capraz_bulasma_uyarisi": f"Aynı mutfak nedeniyle çapraz bulaşma riski vardır: {uyari}" if uyari else None
+        })
         if len(sonuc) == 5: break
     if not sonuc and rst:
         return [{"bilgi": "Bu restoranın alerjen beyanı yok, bilgi bulunmuyor. Lütfen restoranla iletişime geçin."}]
