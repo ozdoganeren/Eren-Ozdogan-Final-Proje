@@ -42,8 +42,8 @@
         "ad": "Karışık Jumbo Pizza",
         "fiyat": 450,
         "alerjenler": [
-        "gluten",
-        "süt"
+          "gluten",
+          "süt"
         ],
         "aciklama": ""
       }
@@ -93,3 +93,5 @@
         "aciklama": ""
       }
     ]
+  }
+]
