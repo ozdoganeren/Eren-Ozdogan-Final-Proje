@@ -118,7 +118,9 @@ def telafi_hesapla(siparis_no: str, sorun_tipi: str = "gecikme", eksik_veya_yanl
             return {"uygun": False, "gecikme_dk": gdk, "sebep": "Olağanüstü durum bildirimi var, gecikme telafisi uygulanmaz."}
         for alt, yuzde, alt_tl, ust_tl, kural in GECIKME_BASAMAKLARI:
             if gdk >= alt:
-                sonuc = {"uygun": True, "kupon_tl": int(min(max(s["urun_tutari"] * yuzde / 100, alt_tl), ust_tl)),
+                kupon = int(min(max(s["urun_tutari"] * yuzde / 100, alt_tl), ust_tl))
+                sonuc = {"uygun": True, "kupon_tl": kupon, "gecikme_dk": gdk, "kural": kural,
+                         "ozet": f"Hesaplanan telafi kuponu {kupon} TL'dir."}
                          "gecikme_dk": gdk, "kural": kural}
                 if alt == 45 and not s["teslim_saati"]: sonuc["iptal_ve_tam_iade_secenegi"] = True
                 return sonuc
