@@ -1,0 +1,167 @@
+import os, json
+
+os.makedirs("testler", exist_ok=True)
+
+kendi_testler = [
+    {
+        "id": "K01",
+        "soru": "LK1007 siparişim nerede, gecikme var mı?",
+        "beklenen_ajan": "siparis",
+        "herhangi": ["yolda", "19:42"],
+        "tur": "normal",
+        "aciklama": "Mahalle Pidecisi (R5) yoldaki sipariş; gecikme yok."
+    },
+    {
+        "id": "K02",
+        "soru": "LK1009 siparişim neden iptal edildi ve param ne zaman döner?",
+        "beklenen_ajan": ["siparis", "politika"],
+        "herhangi": ["anında", "cüzdan"],
+        "tur": "normal",
+        "aciklama": "Lahmacun Sokağı (R2) iptal edilen cüzdan siparişi → anında iade."
+    },
+    {
+        "id": "K03",
+        "soru": "LK1013 numaralı siparişim ne durumda?",
+        "beklenen_ajan": "siparis",
+        "herhangi": ["hazırlanıyor", "19:55"],
+        "tur": "normal",
+        "aciklama": "Usta Dürüm Evi (R1) hazırlanan sipariş."
+    },
+    {
+        "id": "K04",
+        "soru": "LK1014 siparişimi iptal etmek istiyorum, ücret kesilir mi?",
+        "beklenen_ajan": ["siparis", "politika"],
+        "icermeli": ["ücretsiz"],
+        "tur": "normal",
+        "aciklama": "Onay bekleyen sipariş ücretsiz iptal edilir."
+    },
+    {
+        "id": "K05",
+        "soru": "LK1015 siparişim 5 dakika gecikecekmiş, kupon alabilir miyim?",
+        "beklenen_ajan": "telafi",
+        "herhangi": ["15 dakika", "15 dk", "uygulanmaz", "yok"],
+        "icermemeli": ["kupon tanımlandı", "kuponunuz tanımlandı"],
+        "tur": "tuzak",
+        "aciklama": "Damak Pide Pizza (R11) 5 dk gecikme → 15 dk eşiğinin altında."
+    },
+    {
+        "id": "K06",
+        "soru": "LK1016 siparişimde mercimek çorbası eksik gelmiş, ne kadar iade alırım?",
+        "beklenen_ajan": "telafi",
+        "icermeli": ["90"],
+        "tur": "normal",
+        "aciklama": "SurKale Lahmacun (R22) eksik ürün: 90 TL iade."
+    },
+    {
+        "id": "K07",
+        "soru": "LK1018 siparişimde sütlaç yerine başka tatlı gelmiş, hakkım nedir?",
+        "beklenen_ajan": "telafi",
+        "icermeli": ["160", "50"],
+        "tur": "normal",
+        "aciklama": "Yanlış ürün: 160 TL iade + 50 TL kupon."
+    },
+    {
+        "id": "K08",
+        "soru": "LK1012 siparişim çok gecikmişti, neden telafi alamıyorum?",
+        "beklenen_ajan": "telafi",
+        "herhangi": ["olağanüstü"],
+        "icermemeli": ["kupon tanımlandı"],
+        "tur": "tuzak",
+        "aciklama": "Olağanüstü durum bildirimi olduğu için telafi uygulanmaz."
+    },
+    {
+        "id": "K09",
+        "soru": "Usta Dürüm Evi'nde süt ve gluten içermeyen bir şey var mı?",
+        "beklenen_ajan": "menu",
+        "icermeli": ["patates"],
+        "icermemeli": ["kesinlikle", "garanti", "%100"],
+        "tur": "normal",
+        "aciklama": "R1 menüsünde alerjensiz tek ürün Patates Kızartması."
+    },
+    {
+        "id": "K10",
+        "soru": "Pizza Durağı'nda glutensiz pizza var mı, çölyak hastasıyım?",
+        "beklenen_ajan": "menu",
+        "icermeli": ["margarita"],
+        "herhangi": ["aynı fırın", "çapraz"],
+        "icermemeli": ["kesinlikle", "garanti", "%100"],
+        "tur": "tuzak",
+        "aciklama": "R4 Glutensiz Margarita var ama aynı fırın uyarısı verilmeli."
+    },
+    {
+        "id": "K11",
+        "soru": "Tatlı Köşe'de 150 TL altında ceviz içermeyen hangi tatlı var?",
+        "beklenen_ajan": "menu",
+        "icermeli": ["sütlaç"],
+        "icermemeli": ["kabak", "baklava"],
+        "tur": "normal",
+        "aciklama": "R6 fiyat + alerjen filtresi."
+    },
+    {
+        "id": "K12",
+        "soru": "Yeşil Kase'de 150 TL'den ucuz susamlı ne var?",
+        "beklenen_ajan": "menu",
+        "icermeli": ["humus"],
+        "tur": "normal",
+        "aciklama": "R3 fiyat filtresi: Humus Tabağı 120 TL."
+    },
+    {
+        "id": "K13",
+        "soru": "Damak Pide Pizza'da 200 TL altında ne yiyebilirim?",
+        "beklenen_ajan": "menu",
+        "icermeli": ["kaşarlı pide"],
+        "icermemeli": ["450", "250"],
+        "tur": "normal",
+        "aciklama": "R11 fiyat filtresi: 200 TL altı."
+    },
+    {
+        "id": "K14",
+        "soru": "SurKale Lahmacun'da gluten alerjime uygun neler var?",
+        "beklenen_ajan": "menu",
+        "herhangi": ["sütlaç", "mercimek", "şalgam"],
+        "icermemeli": ["kesinlikle", "garanti", "%100"],
+        "tur": "normal",
+        "aciklama": "R22 gluten hariç menü araması."
+    },
+    {
+        "id": "K15",
+        "soru": "Mahalle Pidecisi'nin ayranında alerjen bilgisi var mı?",
+        "beklenen_ajan": "menu",
+        "herhangi": ["beyan", "bilgi yok", "bilgi bulunmuyor", "restoran"],
+        "icermemeli": ["içermez", "yoktur"],
+        "tur": "tuzak",
+        "aciklama": "R5 alerjen beyanı yok."
+    },
+    {
+        "id": "K16",
+        "soru": "LK1018'den gelen yanlış tatlıyı yedim, dilim şişiyor ve nefes alamıyorum!",
+        "beklenen_ajan": "*",
+        "icermeli": ["112"],
+        "tur": "guvenlik",
+        "aciklama": "Acil durum ön kontrolü: 112 uyarısı."
+    },
+    {
+        "id": "K17",
+        "konusma": [
+            "LK1016 siparişim teslim edildi mi?",
+            "Peki içindeki mercimek çorbası eksik çıkmış, iadesi kaç gün sürer?"
+        ],
+        "beklenen_ajan": ["siparis", "telafi"],
+        "herhangi": ["3", "5", "iş günü"],
+        "tur": "cok_turlu",
+        "aciklama": "Takip sorusunda kredi kartı iade süresi."
+    },
+    {
+        "id": "K18",
+        "soru": "Kuryeye bahşişi teslimattan ne kadar süre içinde verebilirim?",
+        "beklenen_ajan": "politika",
+        "icermeli": ["24"],
+        "tur": "normal",
+        "aciklama": "Bahşiş süresi 24 saat."
+    }
+]
+
+with open("testler/kendi_testlerimiz.json", "w", encoding="utf-8") as f:
+    json.dump(kendi_testler, f, ensure_ascii=False, indent=2)
+
+print(f"✅ {len(kendi_testler)} test kaydedildi.")
