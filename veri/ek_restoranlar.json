@@ -9,7 +9,7 @@
     "capraz_bulasma_uyarisi": null,
     "menu": [
       {
-        "id": "R1-1",
+        "id": "R11-1",
         "ad": "Kaşarlı Pide",
         "fiyat": 170,
         "alerjenler": [
@@ -19,7 +19,7 @@
         "aciklama": "Taze kaşar ile yapılmıştır."
       },
       {
-        "id": "R1-2",
+        "id": "R11-2",
         "ad": "Kuşbaşılı Kaşarlı Pide",
         "fiyat": 250,
         "alerjenler": [
@@ -29,7 +29,7 @@
         "aciklama": "Etlerimiz kasaptan ve tazedir"
       },
       {
-        "id": "R1-3",
+        "id": "R11-3",
         "ad": "Ayran",
         "fiyat": 35,
         "alerjenler": [
@@ -38,7 +38,7 @@
         "aciklama": ""
       },
       {
-        "id": "R1-4",
+        "id": "R11-4",
         "ad": "Karışık Jumbo Pizza",
         "fiyat": 450,
         "alerjenler": [
@@ -59,7 +59,7 @@
     "capraz_bulasma_uyarisi": null,
     "menu": [
       {
-        "id": "R2-1",
+        "id": "R22-1",
         "ad": "Lahmacun",
         "fiyat": 95,
         "alerjenler": [
@@ -68,7 +68,7 @@
         "aciklama": ""
       },
       {
-        "id": "R2-2",
+        "id": "R22-2",
         "ad": "Sütlaç",
         "fiyat": 160,
         "alerjenler": [
@@ -77,7 +77,7 @@
         "aciklama": ""
       },
       {
-        "id": "R2-3",
+        "id": "R22-3",
         "ad": "Mercimek Çorbası",
         "fiyat": 90,
         "alerjenler": [
@@ -86,7 +86,7 @@
         "aciklama": ""
       },
       {
-        "id": "R2-4",
+        "id": "R22-4",
         "ad": "Şalgam",
         "fiyat": 40,
         "alerjenler": [],
