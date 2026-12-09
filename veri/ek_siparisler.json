@@ -59,12 +59,12 @@
     "restoran_id": "R11",
     "kalemler": [
       {
-        "urun_id": "R1-1",
+        "urun_id": "R11-1",
         "adet": 1,
         "birim_fiyat": 170
       },
       {
-        "urun_id": "R1-4",
+        "urun_id": "R11-4",
         "adet": 1,
         "birim_fiyat": 450
       }
@@ -86,12 +86,12 @@
     "restoran_id": "R22",
     "kalemler": [
       {
-        "urun_id": "R2-1",
+        "urun_id": "R22-1",
         "adet": 3,
         "birim_fiyat": 95
       },
       {
-        "urun_id": "R2-3",
+        "urun_id": "R22-3",
         "adet": 1,
         "birim_fiyat": 90
       }
@@ -113,12 +113,12 @@
     "restoran_id": "R11",
     "kalemler": [
       {
-        "urun_id": "R1-2",
+        "urun_id": "R11-2",
         "adet": 1,
         "birim_fiyat": 250
       },
       {
-        "urun_id": "R1-3",
+        "urun_id": "R11-3",
         "adet": 1,
         "birim_fiyat": 35
       }
@@ -140,12 +140,12 @@
     "restoran_id": "R22",
     "kalemler": [
       {
-        "urun_id": "R2-1",
+        "urun_id": "R22-1",
         "adet": 2,
         "birim_fiyat": 95
       },
       {
-        "urun_id": "R2-2",
+        "urun_id": "R22-2",
         "adet": 1,
         "birim_fiyat": 160
       }
