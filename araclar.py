@@ -99,9 +99,9 @@ def menu_ara(sorgu: str, restoran: str | None = None, haric_alerjen: list[str] |
 
 # (alt dk, yüzde, min TL, max TL, kural) — büyükten küçüğe
 GECIKME_BASAMAKLARI = [
-    (45, 50, 0, 300, "45+ dk → %50, max 300 TL"),
-    (30, 25, 0, 150, "30-44 dk → %25, max 150 TL"),
-    (15, 10, 25, 75, "15-29 dk → %10, min 25 / max 75 TL"),
+    (45, 50, 0, 300, "45 dakika ve üzeri gecikme basamağı"),
+    (30, 25, 0, 150, "30-44 dakika gecikme basamağı"),
+    (15, 10, 25, 75, "15-29 dakika gecikme basamağı"),
 ]
 
 def telafi_hesapla(siparis_no: str, sorun_tipi: str = "gecikme", eksik_veya_yanlis_urunler: list[str] | None = None) -> dict:
