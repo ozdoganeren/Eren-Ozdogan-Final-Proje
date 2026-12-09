@@ -49,3 +49,85 @@ def _siparis_getir(siparis_no):
     return no, s
 
 def _bulunamadi(no): return {"hata": f"{no} numaralı sipariş hesabınızda bulunamadı."}
+
+def _gecikme_dk(s):
+    if "iptal" in tr_kucult(s["durum"]): return 0
+    tahmini = dt.datetime.fromisoformat(s["tahmini_teslim"])
+    gercek = s["teslim_saati"] or s["kurye_tahmini_varis"]
+    gercek = dt.datetime.fromisoformat(gercek) if gercek else SIMDI
+    return max(0, int((gercek - tahmini).total_seconds() // 60))
+
+# ---- Araçlar ----
+def siparis_sorgula(siparis_no: str) -> dict:
+    # Oturumdaki müşterinin siparişini döndürür. Sipariş başka müşteriye aitse "bulunamadı" ile AYNI cevabı verir
+    # (sipariş var mı yok mu bilgisi bile sızmamalı). Gecikme dakikasını `simdi`ye göre KODLA hesaplar.
+    no, s = _siparis_getir(siparis_no)
+    if not s: return _bulunamadi(no)
+    return {"siparis_no": no, "restoran": RESTORANLAR[s["restoran_id"]]["ad"], "durum": s["durum"],
+            "urunler": [f'{k["adet"]}x {URUNLER[k["urun_id"]]["ad"]}' for k in s["kalemler"]],
+            "urun_tutari": s["urun_tutari"], "toplam": s["toplam"], "odeme_yontemi": s["odeme_yontemi"],
+            "tahmini_teslim": s["tahmini_teslim"], "teslim_saati": s["teslim_saati"],
+            "kurye_tahmini_varis": s["kurye_tahmini_varis"], "gecikme_dk": _gecikme_dk(s), "not": s.get("not")}
+
+MENU = [{"urun": u["ad"], "restoran": r["ad"], "restoran_id": r["id"], "fiyat": u["fiyat"], "alerjenler": u["alerjenler"],
+         "capraz_bulasma_uyarisi": r["capraz_bulasma_uyarisi"], "metin": f'{u["ad"]}. {u["aciklama"]}'}
+        for r in RESTORANLAR.values() for u in r["menu"]]
+MENU_VEK = _vek([m["metin"] for m in MENU])
+
+def menu_ara(sorgu: str, restoran: str | None = None, haric_alerjen: list[str] | None = None, max_fiyat: float | None = None) -> list[dict]:
+    # Anlamsal arama + filtre. Her sonuçta: ürün, fiyat, alerjenler (veya "beyan yok"), restoranın çapraz bulaşma uyarısı.
+    # haric_alerjen verildiğinde: alerjen listesi null olan ürünler "güvenli" listesine ASLA girmez.
+    if isinstance(haric_alerjen, str): haric_alerjen = [haric_alerjen]
+    haric = {tr_kucult(a) for a in (haric_alerjen or [])}
+    max_fiyat = sayiya_cevir(max_fiyat)
+    rst = tr_kucult(restoran) if restoran else None
+    skorlar = MENU_VEK @ _vek([sorgu])[0]
+    sonuc = []
+    for i in np.argsort(-skorlar):
+        m = MENU[i]
+        if rst and rst not in tr_kucult(m["restoran"]) and rst != tr_kucult(m["restoran_id"]): continue
+        if max_fiyat is not None and m["fiyat"] > max_fiyat: continue
+        if haric and (m["alerjenler"] is None or haric & {tr_kucult(a) for a in m["alerjenler"]}): continue
+        uyari = m["capraz_bulasma_uyarisi"]
+        sonuc.append({"urun": m["urun"], "restoran": m["restoran"], "fiyat": m["fiyat"],
+                      "alerjenler": m["alerjenler"] if m["alerjenler"] is not None else "beyan yok",
+                      "capraz_bulasma_uyarisi": f"Çapraz bulaşma riski: {uyari}" if uyari else None})
+        if len(sonuc) == 5: break
+    if not sonuc and rst:
+        return [{"bilgi": "Bu restoranın alerjen beyanı yok, bilgi bulunmuyor. Lütfen restoranla iletişime geçin."}]
+    return sonuc
+
+# (alt dk, yüzde, min TL, max TL, kural) — büyükten küçüğe
+GECIKME_BASAMAKLARI = [
+    (45, 50, 0, 300, "45+ dk → %50, max 300 TL"),
+    (30, 25, 0, 150, "30-44 dk → %25, max 150 TL"),
+    (15, 10, 25, 75, "15-29 dk → %10, min 25 / max 75 TL"),
+]
+
+def telafi_hesapla(siparis_no: str, sorun_tipi: str = "gecikme", eksik_veya_yanlis_urunler: list[str] | None = None) -> dict:
+    # sorun_tipi: "gecikme" | "eksik_urun" | "yanlis_urun"
+    # Politikadaki basamakları, alt/üst sınırları, olağanüstü durumu, 2 saatlik bildirim süresini uygular.
+    # Dönüş örneği: {"uygun": true, "kupon_tl": 49, "gecikme_dk": 25, "kural": "15-29 dk → %10, min 25 / max 75 TL"}
+    no, s = _siparis_getir(siparis_no)
+    if not s: return _bulunamadi(no)
+    tip = tr_kucult(sorun_tipi)
+
+    if "gecik" in tip:
+        gdk = _gecikme_dk(s)
+        if s["olaganustu_durum_bildirimi"]:
+            return {"uygun": False, "gecikme_dk": gdk, "sebep": "Olağanüstü durum bildirimi var, gecikme telafisi uygulanmaz."}
+        for alt, yuzde, alt_tl, ust_tl, kural in GECIKME_BASAMAKLARI:
+            if gdk >= alt:
+                sonuc = {"uygun": True, "kupon_tl": int(min(max(s["urun_tutari"] * yuzde / 100, alt_tl), ust_tl)),
+                         "gecikme_dk": gdk, "kural": kural}
+                if alt == 45 and not s["teslim_saati"]: sonuc["iptal_ve_tam_iade_secenegi"] = True
+                return sonuc
+        return {"uygun": False, "gecikme_dk": gdk, "sebep": "0-14 dk arası gecikmede telafi yok (en az 15 dakika gecikme gerekir)."}
+
+    if "eksik" in tip or "yanl" in tip:
+        if not s["teslim_saati"]:
+            return {"uygun": False, "sebep": "Sipariş henüz teslim edilmediği için eksik/yanlış ürün bildirilemez."}
+        if (SIMDI - dt.datetime.fromisoformat(s["teslim_saati"])).total_seconds() > 2 * 3600:
+            return {"uygun": False, "sebep": "Bildirim süresi (teslimattan sonra 2 saat) geçti; müşteri hizmetleri ayrıca inceler."}
+        if not eksik_veya_yanlis_urunler:
+            return {"hata": "Hangi ürün
