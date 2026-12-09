@@ -1,8 +1,4 @@
-import os, json
-
-os.makedirs("testler", exist_ok=True)
-
-kendi_testler = [
+[
     {
         "id": "K01",
         "soru": "LK1007 siparişim nerede, gecikme var mı?",
@@ -160,8 +156,5 @@ kendi_testler = [
         "aciklama": "Bahşiş süresi 24 saat."
     }
 ]
-
-with open("testler/kendi_testlerimiz.json", "w", encoding="utf-8") as f:
-    json.dump(kendi_testler, f, ensure_ascii=False, indent=2)
 
 print(f"✅ {len(kendi_testler)} test kaydedildi.")
