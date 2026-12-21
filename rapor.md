@@ -84,7 +84,6 @@ Geliştirme sürecinde yapılan iyileştirmelerin açık testler (`acik_testler.
 - **Veri ve Oturum Yönetimi:** Mevcut sistem statik JSON dosyaları ve sabit `OTURUM_MUSTERI = "M-77"` ile çalışmaktadır. Üretim ortamında ilişkisel bir veritabanı (PostgreSQL), gerçek zamanlı restoran/kurye API entegrasyonu ve OAuth2/JWT tabanlı kimlik doğrulama zorunludur.
 - **Tıbbi Sorumluluk:** Acil durum kontrolü (`on_kontroller`) regex tabanlıdır; farklı yazım veya dolaylı ifadeler için çok katmanlı sınıflandırma ile desteklenmelidir.
 
-## 9. Ekip Katkıları ve Yapay Zekâ Aracı Kullanımı
+## 9. Yapay Zekâ Aracı Kullanımı
 
-- **Eren Özdoğan (Tek Kişilik Ekip — %100):** Veri setinin genişletilmesi (`ek_restoranlar.json`, `ek_siparisler.json`), 4 deterministik aracın kodlanması, FAISS tabanlı RAG indeksleme ve değerlendirme (`RAG_TEST`), 4 uzman ajan + yönlendirici + denetçi orkestrasyonu, güvenlik ve çıktı doğrulama katmanları, 15 soruluk özel test seti (`kendi_testlerimiz.json`) ve Gradio arayüzünün tasarlanması.
 - **Yapay Zekâ Aracı Kullanımı:** Mimari iyileştirme önerileri, hata analizi kök neden tespiti, dokümantasyon (`README.md`, `demo.md`) ve Gradio arayüz CSS tasarımında LLM tabanlı kodlama asistanından yararlanılmış; tüm araçlar, testler ve güvenlik doğrulamaları Google Colab ortamında çalıştırılarak doğrulanmıştır.
