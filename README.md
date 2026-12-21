@@ -1,4 +1,4 @@
-**# LezzetKapı (Hemen Kapında Yemek Asistanı) — Eren Özdoğan**
+**### LezzetKapı (Hemen Kapında Yemek Asistanı) — Eren Özdoğan**
 
 [[https://colab.research.google.com/assets/colab-badge.svg]](https://colab.research.google.com/github/ozdoganeren/Eren-Ozdogan-Final-Proje/blob/main/proje.ipynb)
 
@@ -18,11 +18,11 @@
 
 ## Sonuçlar
 
-| Değerlendirme Seti | Geçen | Yönlendirme Başarısı | İçerik Başarısı | Ort. Süre (sn) | Format Hatası |
+| Değerlendirme Seti | Geçen | Yönlendirme Başarısı | İçerik Başarısı | Ort. Süre (sn) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Açık Testler** ( `v10final_acik.csv` ) | 12/14 | %100.0 | %85.7 | 21.3 | — |
-| **Kendi Testlerimiz** ( `v10final_kendi.csv` ) | 10/15 | %93.3 | %66.7 | 22.3 | — |
-| **RAG Değerlendirme** (13 soru) | Hit@1: **%85** | Hit@3: **%100** | — | — | — |
+| **Açık Testler** ( `v10final_acik.csv` ) | 12/14 | %100.0 | %85.7 | 21.3 |
+| **Kendi Testlerimiz** ( `v10final_kendi.csv` ) | 10/15 | %93.3 | %66.7 | 22.3 |
+| **RAG Değerlendirme** (13 soru) | Hit@1: **%85** | Hit@3: **%100** | — | — |
 
 ## Nasıl çalıştırılır?
 
