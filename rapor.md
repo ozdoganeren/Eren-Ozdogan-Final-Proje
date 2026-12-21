@@ -80,7 +80,7 @@ Geliştirme sürecinde yapılan iyileştirmelerin açık testler (`acik_testler.
 
 ## 8. Sınırlamalar ve Canlıya Alma Riskleri
 
-- **Model Kapasitesi ve Gecikme:** Colab T4 GPU (14.56 GiB VRAM) üzerinde `Qwen2.5-7B-Instruct` bellek hatası (`OutOfMemoryError`) verdiği için `Qwen2.5-3B-Instruct` kullanılmıştır. 3B model çok adımlı araç zincirlerinde ve nadir dil kaymalarında zorlanabilmektedir; ortalama yanıt süresi (Yönlendirici + Uzman + Denetçi) ~21–22 saniyedir. Canlı ortamda daha güçlü bir model (14B–32B veya API tabanlı LLM) önerilir.
+- **Model Kapasitesi ve Gecikme:** Colab T4 GPU `Qwen2.5-3B-Instruct` kullanılmıştır. 3B model çok adımlı araç zincirlerinde ve nadir dil kaymalarında zorlanabilmektedir; ortalama yanıt süresi (Yönlendirici + Uzman + Denetçi) ~21–22 saniyedir. Canlı ortamda daha güçlü bir model (14B–32B veya API tabanlı LLM) önerilir.
 - **Veri ve Oturum Yönetimi:** Mevcut sistem statik JSON dosyaları ve sabit `OTURUM_MUSTERI = "M-77"` ile çalışmaktadır. Üretim ortamında ilişkisel bir veritabanı (PostgreSQL), gerçek zamanlı restoran/kurye API entegrasyonu ve OAuth2/JWT tabanlı kimlik doğrulama zorunludur.
 - **Tıbbi Sorumluluk:** Acil durum kontrolü (`on_kontroller`) regex tabanlıdır; farklı yazım veya dolaylı ifadeler için çok katmanlı sınıflandırma ile desteklenmelidir.
 
