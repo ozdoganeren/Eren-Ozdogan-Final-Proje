@@ -2,7 +2,7 @@
 
 Ekip: Eren Özdoğan (Mimari Tasarım, Deterministik Araçlar, RAG & Güvenlik)
 
-[[[https://colab.research.google.com/assets/colab-badge.svg]](https://colab.research.google.com/github/ozdoganeren/Eren-Ozdogan-Final-Proje/blob/main/proje.ipynb)](https://colab.research.google.com/github/ozdoganeren/Eren-Ozdogan-Final-Proje/blob/main/projetest4.ipynb)
+https://colab.research.google.com/github/ozdoganeren/Eren-Ozdogan-Final-Proje/blob/main/projetest4.ipynb
 
 ## Ne yaptık?
 
