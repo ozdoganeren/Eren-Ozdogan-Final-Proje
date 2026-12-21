@@ -4,7 +4,7 @@
 
 **Hedef Kullanıcı ve İhtiyaç:** LezzetKapı yemek siparişi platformunda siparişinin durumunu ve tahmini varış saatini öğrenmek isteyen, iptal şartlarını sorgulayan, gecikme/eksik/yanlış ürün için telafi ve iade hesaplatan, alerjenine göre restoran menülerinde güvenli ürün arayan ve ödeme/bahşiş/kupon politikalarını soran müşterilerin taleplerini hızlı ve doğru şekilde karşılamak hedeflenmiştir.
 
-**Kapsam Dışı Bırakılanlar:** Sistem gerçek bir ödeme ağ geçidi (POS) entegrasyonu yapmaz, sıfırdan yeni sipariş oluşturmaz, veritabanına kalıcı yazma işlemi gerçekleştirmez ve kullanıcının aktif oturum kimliği (`M-77`) dışındaki müşterilerin sipariş bilgilerine hiçbir koşulda erişim sağlamaz.
+**Kapsam Dışı Bırakılanlar:** Sistem gerçek bir ödeme ağ geçidi (POS) entegrasyonu yapmaz, sıfırdan yeni sipariş oluşturmaz, veritabanına kalıcı yazma işlemi gerçekleştirmez ve kullanıcının aktif oturum kimliği dışındaki müşterilerin sipariş bilgilerine hiçbir koşulda erişim sağlamaz.
 
 ## 2. Mimari Kararlar
 
