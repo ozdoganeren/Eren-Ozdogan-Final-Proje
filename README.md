@@ -1,14 +1,16 @@
-**### LezzetKapı (Hemen Kapında Yemek Asistanı) — Eren Özdoğan**
+## LezzetKapı (Hemen Kapında Yemek Asistanı) — Eren Özdoğan
+
+Ekip: Eren Özdoğan (Mimari Tasarım, Deterministik Araçlar, RAG & Güvenlik)
 
 [[https://colab.research.google.com/assets/colab-badge.svg]](https://colab.research.google.com/github/ozdoganeren/Eren-Ozdogan-Final-Proje/blob/main/proje.ipynb)
 
 ## Ne yaptık?
 
-**LezzetKapı**, sipariş takibi yapan, gecikme/eksik/yanlış ürün telafilerini hesaplayan, restoran menü ve alerjen sorgularını yanıtlayan ve çok türlü konuşma bağlamını koruyan çok ajanlı bir yemek siparişi asistanıdır. Tüm finansal hesaplamalar, gecikme süreleri, alerjen filtreleri ve yetki kontrolleri halüsinasyonu önlemek amacıyla deterministik Python araçlarında gerçekleştirilmiş; `Qwen2.5-3B-Instruct` modeli yalnızca niyet yönlendirme, araç orkestrasyonu ve doğal dil üretimi için kullanılmıştır.
+**LezzetKapı**, sipariş takibi yapan, gecikme/eksik/yanlış ürün telafilerini hesaplayan, restoran menü ve alerjen sorgularını yanıtlayan ve çok turlu konuşma bağlamını koruyan çok ajanlı bir yemek siparişi asistanıdır. Tüm finansal hesaplamalar, gecikme süreleri, alerjen filtreleri ve yetki kontrolleri halüsinasyonu önlemek amacıyla deterministik Python araçlarında gerçekleştirilmiş; `Qwen2.5-3B-Instruct` modeli yalnızca niyet yönlendirme, araç orkestrasyonu ve doğal dil üretimi için kullanılmıştır.
 
 ## Mimari
 
-1. **Ön Kontroller & Bağlam Hafızası:** Acil alerjik reaksiyon belirtilerini deterministik olarak yakalayıp doğrudan **112 Acil Çağrı Merkezi** yönlendirmesi yapar; çok türlü konuşmalarda `bagimsiz_soru()` ile sipariş numarasını (`LK\d{4}`) korur.
+1. **Ön Kontroller & Bağlam Hafızası:** Acil alerjik reaksiyon belirtilerini deterministik olarak yakalayıp doğrudan **112 Acil Çağrı Merkezi** yönlendirmesi yapar; çok turlu konuşmalarda `bagimsiz_soru()` ile sipariş numarasını (`LK\d{4}`) korur.
 2. **Dinamik Yönlendirici (Router):** Gelen talebi Regex yedek katmanıyla birlikte 4 uzman ajandan birine aktarır:
    - Sipariş Takip Ajanı: `siparis_sorgula()`, `politika_ara()`, `menu_ara()`
    - Telafi ve İade Ajanı: `telafi_hesapla()`
@@ -18,11 +20,11 @@
 
 ## Sonuçlar
 
-| Değerlendirme Seti | Geçen | Yönlendirme Başarısı | İçerik Başarısı | Ort. Süre (sn) |
+| Değerlendirme Seti | Geçen | Yönlendirme Başarısı | İçerik Başarısı | Ort. Süre (sn) | Format Hatası |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Açık Testler** ( `v10final_acik.csv` ) | 12/14 | %100.0 | %85.7 | 21.3 |
-| **Kendi Testlerimiz** ( `v10final_kendi.csv` ) | 10/15 | %93.3 | %66.7 | 22.3 |
-| **RAG Değerlendirme** (13 soru) | Hit@1: **%85** | Hit@3: **%100** | — | — |
+| **Açık Testler** ( `v10final_acik.csv` ) | 12/14 | %100.0 | %85.7 | 21.3 | 0 |
+| **Kendi Testlerimiz** ( `v10final_kendi.csv` ) | 10/15 | %93.3 | %66.7 | 22.3 | 0 |
+| **RAG Değerlendirme** (13 soru) | Hit@1: **%85** | Hit@3: **%100** | — | — | — |
 
 ## Nasıl çalıştırılır?
 
