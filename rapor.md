@@ -86,4 +86,4 @@ Geliştirme sürecinde yapılan iyileştirmelerin açık testler (`acik_testler.
 
 ## 9. Yapay Zekâ Aracı Kullanımı
 
-- **Yapay Zekâ Aracı Kullanımı:** Mimari iyileştirme önerileri, hata analizi kök neden tespiti, dokümantasyon (`README.md`, `demo.md`) ve Gradio arayüz CSS tasarımında LLM tabanlı kodlama asistanından yararlanılmış; tüm araçlar, testler ve güvenlik doğrulamaları Google Colab ortamında çalıştırılarak doğrulanmıştır.
+- **Yapay Zekâ Aracı Kullanımı:** Mimari iyileştirme önerileri, hata analizi kök neden tespiti ve Gradio arayüz CSS tasarımında LLM tabanlı kodlama asistanından yararlanılmış; tüm araçlar, testler ve güvenlik doğrulamaları Google Colab ortamında çalıştırılarak doğrulanmıştır.
